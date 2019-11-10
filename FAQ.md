@@ -1,4 +1,4 @@
-**Q. How do I do loops?**
+**Q. How can I have loops?**
 
 Unlike MustacheJS or Handlebars, micromustache does not have a custom syntax for loops. Instead it encourages you to use JavaScript for that (pretty much how JSX avoids custom template syntax and encourages using `.map()`).
 
@@ -19,7 +19,7 @@ console.log(render(`There are ${people.length} people:\n${peopleBrief}`, {
 }))
 ```
 
-**Q. How do you threat resolver functions?**
+**Q. How do you treat resolver functions?**
 
 The `renderFn()` and `renderFnAsync()` get a function as their second parameter and run them for every variable name in the template. The function gets the variable name and the scope as arguments and is supposed to return the resolved value ready to be injected into the template string. If your function throws, `renderFn()/renderFnAsync()` throw as well.
 
