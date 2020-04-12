@@ -40,7 +40,7 @@ Currently there is no way to use a nested variable name:
 ```javascript
 const scope = {
   a: ['Java', 'Python', 'Ruby'],
-  b: 'foo'
+  b: 1
 }
 
 micromustache.render(`My favorite language is not {{a[b]}}`)
