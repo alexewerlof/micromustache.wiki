@@ -23,6 +23,40 @@ console.log(render(`There are ${people.length} people:\n${peopleBrief}`, {
 
 The `renderFn()` and `renderFnAsync()` get a function as their second parameter and run them for every variable name in the template. The function gets the variable name and the scope as arguments and is supposed to return the resolved value ready to be injected into the template string. If your function throws, `renderFn()/renderFnAsync()` throw as well.
 
+**Q. Does Micromustache support nested interpolations?**
+
+Let's first define what nested interpolation means:
+
+```javascript
+const scope = {
+  names: ['Alex', 'Miranda', 'Jake'],
+  idx: 2
+}
+console.log(render('Hi {{names[{{idx}}]}}!', scope));
+// we would expect 'Hi Jake!' but instead this error is thrown: SyntaxError: Variable names cannot have "{{". But at position 3 got "names[{{idx"
+```
+
+Micromustache is built to be as close as possible to the [JavaScript Template Literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals). Just as `'Hi ${names[${idx}]}!'` throws an exception in JavaScript, Micromustache treats nested template literals as SyntaxError.
+
+It is of course possible to write an algorithm that works for it but that will have performance implications that directly fights with the goal of Micromustache for being small and super fast.
+You can achieve the same goal using two different interpolation tags:
+
+```javascript
+const { render, renderFn, get } = require('../dist/micromustache')
+
+const scope = {
+  names: ['Alex', 'Miranda', 'Jake'],
+  idx: 2
+}
+
+console.log(renderFn('Hi {{names[<idx>]}}!', function resolveFn(varName, scope) {
+  // we'll get names[<idx>] here
+  const interpolateAngleBrackets = render(varName, scope, { tags: ['<', '>']})
+  // Now we have names[2] which we can feed into the render function again
+  return render('{{' + interpolateAngleBrackets + '}}', scope)
+}, scope));
+```
+
 **Q. Do you support multiple scopes and lookup fall back mechanisms?**
 
 This can easily be done using JavaScript object-spread operator as seen in one of the [examples](./examples).
