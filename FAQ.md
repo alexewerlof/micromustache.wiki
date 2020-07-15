@@ -60,3 +60,13 @@ console.log(renderFn('Hi {{names[<idx>]}}!', function resolveFn(varName, scope) 
 **Q. Do you support multiple scopes and lookup fall back mechanisms?**
 
 This can easily be done using JavaScript object-spread operator as seen in one of the [examples](./examples).
+
+**Q. How to handle huge template files?**
+
+Micromustache parsing and interpolation are done synchronourly which may block JavaScript event loop. If you are dealing with huge template files, it's recommended to do the interpolation in a [Worker](https://developer.mozilla.org/en-US/docs/Web/API/Worker).
+
+**Q. Why did you re-implement the lodash `get()` instead of using it?**
+
+The short answer is: performance and maintanance.
+The long answer: one of the promises of micromustache is to be super quick and safe and as a result of that, it doesn't have any dependency. [`_.get()`](https://github.com/lodash/lodash/blob/4.17.15/lodash.js#L13126) is a useful function but it does too much which is way more than micromustache needs.
+Besides, by not having lodash (or other libraries) as a runtime dependency, we eliminate a whole class of updating chore, security vulnerabilities and general troubles that come with the benefits of using a dependency. Re-implementing `_.get()` for micromustache didn't need too much code but leads to better control and auditability.
