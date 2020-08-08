@@ -24,6 +24,24 @@ const a = {
 
 If you want to get the value of the `foo` property, in Javascript you can say `a['foo']`. This works in micromustache too but you can also say `a[foo]` which is not valid Javascript strictly speaking but works without error.
 
+This has a side effect that might be surprising:
+
+```javascript
+const foo = 'baz'
+const a = {
+  foo: 'bar',
+  baz: 'qux'
+}
+console.log(micromustache.render('{{a['foo']}}'))
+// 'bar'
+console.log(`${a['foo']}`)
+// 'bar'
+console.log(micromustache.render('{{a[foo]}}`)
+// 'bar'
+console.log(`${a[foo]}`)
+// 'qux'
+```
+
 **No support for comments**
 
 Unlike Mustache.js you cannot comment a variable name.
