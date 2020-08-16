@@ -30,7 +30,7 @@ MustacheJS has poor validation errors for some of the common typos in the templa
 ```javascript
 mustache.render('Hi {{name}}{{name{{name}}!', { name: 'Alex' })
 // Hi Alex!
-// MicroMustache throws a Syntax error for the unclosed template.
+// MicroMustache throws a SyntaxError for the unclosed template.
 ```
 
 MustacheJS does not support the bracket notation:
