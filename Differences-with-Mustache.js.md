@@ -45,6 +45,8 @@ micromustache.render(`My favourite: {{fruits[1]}}`, scope)
 // "My favourite: Orange"
 ```
 
+MustacheJS HTML-escapes all variables by default. In MicroMustache, we don't do any of that. It's effectively as you were using `{{{name}}}` instead of `{{name}}`. However, you can use the `renderFn()` to achieve the same effect using your own preferred HTML escaping library.
+
 ---
 
 You can try them online:
