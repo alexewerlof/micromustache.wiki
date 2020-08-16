@@ -12,7 +12,7 @@ MustacheJS allows variables with empty names. All of these are valid in Mustache
 * `{{ }}`
 * `{{   }}`
 
-In MicroMustache, all of them are SyntaxErrors, just like JavaScript template literals: `${ }` throws `Uncaught SyntaxError: Unexpected token '}'`
+In MicroMustache, all of them are SyntaxErrors, just like JavaScript template literals (`${ }` throws `SyntaxError: Unexpected token '}'`)
 
 Besides MustacheJS accepts some other invalid parameters.
 For example:
