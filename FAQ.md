@@ -1,3 +1,7 @@
+**Q. Is it really faster and smaller than Mustache.JS?**
+
+It's a bit of apple vs. orange comparison. Micromustache has a lot of code for making it secure and generate meaningful error messages, and as a result of that, it doesn't use Regular Expressions as heavily as Mustache.jsJS But yes, it's smaller and for most use cases even faster than Mustache.JS (see the `perf` directory), while being loyal to Mustache.JS syntax as much as possible.
+
 **Q. How can I have loops?**
 
 Unlike MustacheJS or Handlebars, micromustache does not have a custom syntax for loops. Instead it encourages you to use JavaScript for that (pretty much how JSX avoids custom template syntax and encourages using `.map()`).
