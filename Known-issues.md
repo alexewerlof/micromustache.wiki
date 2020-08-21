@@ -1,6 +1,6 @@
 For the sake of speed and smaller code size, some edge cases are not addressed but you should be aware of:
 
-**A varName cannot include the `']'` character**
+**Paths cannot include the `']'` character**
 
 For example if you have an object like:
 
@@ -12,13 +12,17 @@ const a = {
 
 `a[']']` will not give `'close'` but rather throws a syntax error complaining that you have a mismatching quotation!
 
-**Variables cannot contain the open or close tags even when properly quoted**
+**Paths cannot contain the open or close tags even when properly quoted**
 
 Examples:
 - `Hello {{name["{{"]}}!`
 - `Hello {{name["}}"]}}!`
 
-**Variable names don't require string delimiters:**
+**Paths can start with a dot (`.`)**
+
+`Hello {{.name}}` is the same as `Hello {{name}}`
+
+**Paths don't require string delimiters:**
 
 Suppose you have this in Javascript:
 
@@ -50,16 +54,16 @@ console.log(`${a[foo]}`)
 
 **No support for comments**
 
-Unlike Mustache.js you cannot comment a variable name.
+Unlike Mustache.js you cannot comment a path.
 You can of course work around this limitation by using your own resolve function.
 
 **No escape sequence**
 
 The templates cannot currently contain `{{` and there's no way to escape it. One workaround is to literally pass `'{{'` as a value for a variable. Another workaround is to explicitly set the `tags` option to something other than `['{{', '}}']`, for example `['<', '>']`. 
 
-**No nested variables**
+**No nested paths**
 
-Currently there is no way to use a nested variable name:
+Currently there is no way to use a nested path:
 
 ```javascript
 const scope = {
