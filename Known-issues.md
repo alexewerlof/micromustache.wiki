@@ -12,6 +12,12 @@ const a = {
 
 `a[']']` will not give `'close'` but rather throws a syntax error complaining that you have a mismatching quotation!
 
+**Variables cannot contain the open or close tags even when properly quoted**
+
+Examples:
+- `Hello {{name["{{"]}}!`
+- `Hello {{name["}}"]}}!`
+
 **Variable names don't require string delimiters:**
 
 Suppose you have this in Javascript:
