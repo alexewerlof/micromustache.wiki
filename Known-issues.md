@@ -11,6 +11,8 @@ const template = `{{arr[1+1]}}`
 // Gives a syntax error instead of `arr[2]`
 ```
 
+However, you can process the paths (after using `parse()`) to support any syntax or DSL you desire.
+
 **Paths cannot include the `']'` character**
 
 For example if you have an object like:
