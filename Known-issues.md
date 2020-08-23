@@ -1,5 +1,16 @@
 For the sake of speed and smaller code size, some edge cases are not addressed but you should be aware of:
 
+**Paths cannot be expressions**
+
+```javascript
+const scope = {
+  arr: [10,20,30,40]
+}
+
+const template = `{{arr[1+1]}}`
+// Gives a syntax error instead of `arr[2]`
+```
+
 **Paths cannot include the `']'` character**
 
 For example if you have an object like:
